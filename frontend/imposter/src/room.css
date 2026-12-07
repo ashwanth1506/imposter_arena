@@ -205,18 +205,33 @@ html, body {
 
 /* 5. BOTTOM LEFT INPUT */
 .bottom-controls { position: fixed; bottom: 25px; left: 25px; z-index: 1000; }
+.message-input-container { position: relative; }
 .input-row {
   display: flex;
   border-radius: 5px;
   overflow: hidden;
   border:  2px solid #0A84FF;
 }
+.message-field {
+  position: relative;
+  flex: 0 0 280px;
+}
+.character-count {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 12px;
+  pointer-events: none;
+}
 .input-row input {
-  padding: 15px;
+  box-sizing: border-box;
+  padding: 15px 40px 15px 15px;
   background: #111;
   color: white;
   border: none;
-  width: 250px;
+  width: 100%;
   outline: none;
 }
 .input-row button {
@@ -993,11 +1008,15 @@ h1{
     width: 100%;
   }
 
+  .message-field {
+    flex: 1;
+    min-width: 0;
+  }
+
   .input-row input {
     min-width: 0;
-    width: auto;
-    flex: 1;
-    padding: 12px 10px;
+    width: 100%;
+    padding: 12px 40px 12px 10px;
   }
 
   .input-row button {

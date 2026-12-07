@@ -7,6 +7,7 @@ import googleLogo from "./assets/google_logo_g_logo_icon_159348.webp";
 import "./room.css";
 import StarsBackground from "./components/StarsBackground";
 
+const MAX_MESSAGE_LENGTH = 30;
 
 
 const socket = io("https://imposter-arena.onrender.com", {
@@ -396,20 +397,28 @@ if(loadingGame){
       <div className="bottom-controls">
       
         {click === 1 && turn < 2 * asize && !result && (
-          <div className="input-row">
-            <input
-            ref={inputRef}
-            onKeyDown={(e) => {
-            if (e.key === "Enter" && valid === name) {
-            send();
-            }
-            }}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              disabled={valid !== name}
-              placeholder={valid === name ? "Type clue..." : `Waiting...`}
-            />
-            <button id="send-btn" onClick={send} disabled={valid !== name}>Send</button>
+          <div className="message-input-container">
+            <div className="input-row">
+              <div className="message-field">
+                <input
+                  ref={inputRef}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && valid === name) {
+                      send();
+                    }
+                  }}
+                  value={message}
+                  maxLength={MAX_MESSAGE_LENGTH}
+                  onChange={(e) => setMessage(e.target.value.slice(0, MAX_MESSAGE_LENGTH))}
+                  disabled={valid !== name}
+                  placeholder={valid === name ? "Type clue..." : `Waiting...`}
+                />
+                <span className="character-count" aria-live="polite">
+                  {MAX_MESSAGE_LENGTH - message.length}
+                </span>
+              </div>
+              <button id="send-btn" onClick={send} disabled={valid !== name}>Send</button>
+            </div>
           </div>
         )}
       </div>
