@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { io } from "socket.io-client";
 import './App.css';
 
+
 const socket = io("https://imposter-arena.onrender.com", {
   transports: ["websocket"]
 });
@@ -28,8 +29,8 @@ function CreateRoom() {
       alert("⚠️ Please fill all fields");
       return;
     }
-    if(noperson>12){
-      alert("⚠️ atmost 12 player is allowed");
+    if(noperson>7){
+      alert("⚠️ atmost 7 player is allowed");
       return;
 
     }
@@ -81,7 +82,10 @@ function CreateRoom() {
   }, [AindiPassword, PindiPassword, navigate, username]);
 
   return (
-    <div id="page">
+    <div
+      id="page"
+      
+    >
       {/* Background Decor - Random Floating Beans */}
       <div className="floating-crew" style={{top: '10%', left: '10%', animation: 'starsMove 20s infinite alternate'}}>🏃‍♂️</div>
       <div className="floating-crew" style={{bottom: '15%', right: '10%', animation: 'starsMove 25s infinite alternate-reverse'}}>🏃‍♀️</div>
@@ -123,19 +127,19 @@ function CreateRoom() {
           <h1>CREATE MISSION</h1>
           <div className="form-row">
             <h5>Room name</h5>
-            <input placeholder="Ex: Skeld-2024" onChange={(e)=>setName(e.target.value)} />
+            <input placeholder="Ex: room100" onChange={(e)=>setName(e.target.value.trim())} />
           </div>
           <div className="form-row">
-            <h5>Security Password</h5>
+            <h5>Room Password</h5>
             <input type="password" placeholder="****" onChange={(e)=>setPassword(e.target.value)} />
           </div>
           <div className="form-row">
-            <h5>Your Password</h5>
+            <h5>Admin Login Password</h5>
             <input type="password" placeholder="****" onChange={(e)=>setAindiPassword(e.target.value)} />
           </div>
           <div className="form-row">
             <h5>Admin Username</h5>
-            <input placeholder="Captain Name" onChange={(e)=>setUsername(e.target.value)} />
+            <input placeholder="Ex: Ashwanth" onChange={(e)=>setUsername(e.target.value.trim())} />
           </div>
           <div className="form-row">
             <h5>Max Crewmates</h5>
@@ -149,15 +153,15 @@ function CreateRoom() {
           <h1>JOIN MISSION</h1>
           <div className="form-row">
             <h5>Room Code</h5>
-            <input placeholder="Enter Room Name" onChange={(e)=>psetName(e.target.value)} />
+            <input placeholder="Ex: room100" onChange={(e)=>psetName(e.target.value.trim())} />
           </div>
           <div className="form-row">
-            <h5>Your Password</h5>
+            <h5>Your Login Password</h5>
             <input type="password" placeholder="****" onChange={(e)=>setPindiPassword(e.target.value)} />
           </div>
           <div className="form-row">
             <h5>Your Username</h5>
-            <input placeholder="Crewmate Name" onChange={(e)=>psetUsername(e.target.value)} />
+            <input placeholder="Ex: player1" onChange={(e)=>psetUsername(e.target.value.trim())} />
           </div>
           <button onClick={joinRoom} style={{background: 'var(--imposter-red)', color: 'white'}}>JOIN 🎮</button>
         </div>
